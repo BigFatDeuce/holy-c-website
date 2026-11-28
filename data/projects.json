@@ -276,7 +276,7 @@
       "logo": "assets/projects/a-survivor-to-the-past/logo.webp",
       "shots": ["assets/projects/a-survivor-to-the-past/shot.webp"],
       "links": { "play": "https://a-survivor-to-the-past.holy-c.men/" },
-      "version": "0.9.1",
+      "version": "1.0.0",
       "prerelease": false,
       "released": "2026-11-28",
       "auto": true
