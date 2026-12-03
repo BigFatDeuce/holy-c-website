@@ -11,6 +11,7 @@
 // "auto": true so they can be reviewed and rewritten by hand; the Action lists them in an issue.
 // Needs Python 3 with Pillow for the images (tools/optimize_images.py).
 import { formatJson } from './json-format.mjs';
+import { platformsOf } from './platforms.mjs';
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 
@@ -58,9 +59,11 @@ function parseReadme(md) {
     .map((tag) => (tag.match(/\balt="([^"]+)"/i) || tag.match(/^!\[([^\]]+)\]/) || [])[1] || '')
     .find((alt) => /\s(logo|icon|banner)$/i.test(alt));
   const altName = logoAlt ? logoAlt.replace(/\s+(logo|icon|banner)$/i, '') : undefined;
-  // Tagline: the first bold line near the top (centered intro blocks), else the first sentence of prose.
+  // Tagline: a bold line opening an intro paragraph, else a whole italic paragraph, else a bold Markdown line.
+  // (A bold title inside a sentence, e.g. "in the world of <b>A Link to the Past</b>", is not a tagline.)
   const top = md.slice(0, 2500);
-  const bold = (top.match(/<b>([^<]{12,160})<\/b>/i) || top.match(/^\s*\*\*([^*\n]{12,160})\*\*\s*$/m) || [])[1];
+  const bold = (top.match(/<p[^>]*>\s*<b>([^<]{12,160})<\/b>/i) || top.match(/<p[^>]*>\s*<i>([\s\S]{12,200}?)<\/i>\s*<\/p>/i)
+    || top.match(/^\s*\*\*([^*\n]{12,160})\*\*\s*$/m) || [])[1];
   // Description: the first real prose paragraph (not a heading, table, list, quote, HTML block or badge line).
   // Only look at the intro: stop at the first install / update / build / usage / licence section.
   const cut = md.search(/^##+\s.*\b(install|download|update|build|usage|play|licen[cs]e|credit|contribut|develop|controls|roadmap|faq)/im);
@@ -81,17 +84,6 @@ function parseReadme(md) {
 const slug = (s) => s.toLowerCase().replace(/-game$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const titleCase = (s) => s.replace(/-game$/i, '').split(/[-_\s]+/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 const isGame = (info, md) => /\b(game|fan ?game|jeu|godot)\b/i.test(`${info.name} ${info.description || ''} ${(info.topics || []).join(' ')} ${md.slice(0, 3000)}`);
-
-function platformsOf(assets, homepage) {
-  const n = assets.map((a) => a.name.toLowerCase()).join(' ');
-  const out = [];
-  if (homepage) out.push('Browser');
-  if (/\.exe|\.msi|windows|win64|win-x64|_x64-setup/.test(n)) out.push('Windows');
-  if (/\.appimage|\.deb|\.rpm|linux/.test(n)) out.push('Linux');
-  if (/\.dmg|macos|darwin|osx/.test(n)) out.push('macOS');
-  if (/\.apk|\.aab|android/.test(n)) out.push('Android');
-  return out;
-}
 
 function safeSvg(buf) {
   const s = buf.toString('utf8');

@@ -15,7 +15,8 @@ node tools/sync-releases.mjs
 
 It reads the newest GitHub release of each project's `repo` and updates `version`, `prerelease`
 and `released`, and sets `license` to the licence GitHub detects in the repo (e.g. `GPL-3.0`; left as is
-when GitHub detects none). Add `--dry-run` to only see what would change. Then commit and push.
+when GitHub detects none). Platforms found in the release files (a new Linux or macOS build, say) are
+added to `platforms`; none is ever removed, so `Browser` and hand-written labels stay. Add `--dry-run` to only see what would change. Then commit and push.
 
 This also runs by itself every 15 minutes (`.github/workflows/sync-releases.yml`; GitHub may delay
 or skip scheduled runs): new versions are committed and pushed automatically. Run it on demand from

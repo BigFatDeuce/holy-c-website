@@ -684,6 +684,12 @@
       }
     });
   }
+  // A #project link followed (or typed) after entering opens that project; replaceState never fires this.
+  window.addEventListener('hashchange', () => {
+    if (!started) return;
+    const i = M.projects.findIndex((p) => p.id === location.hash.slice(1));
+    if (i >= 0) openProject(i, { silent: true }); else closePanel();
+  });
   $('#enterSound').addEventListener('click', () => enter(true));
   $('#enterMute').addEventListener('click', () => enter(false));
 })();

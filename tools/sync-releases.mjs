@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Refresh "version", "prerelease" and "released" of every project in data/projects.json
 // from the newest GitHub release of its "repo", and "license" from the licence GitHub detects in that repo
-// (left alone when GitHub detects none, e.g. a custom licence text).
+// (left alone when GitHub detects none, e.g. a custom licence text). Platforms found in the release files
+// (e.g. a new Linux build) are added to "platforms"; none is ever removed.
 //
 //   node tools/sync-releases.mjs            update the file
 //   node tools/sync-releases.mjs --dry-run  only show what would change
@@ -9,6 +10,7 @@
 // Uses GITHUB_TOKEN if set, otherwise `gh auth token` when the GitHub CLI is logged in,
 // otherwise anonymous requests (60 per hour, enough for a few dozen projects).
 import { formatJson } from './json-format.mjs';
+import { platformsOf, addPlatforms } from './platforms.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 
@@ -41,7 +43,8 @@ for (const p of data.projects) {
   const info = await fetch(`https://api.github.com/repos/${p.repo}`, { headers }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const spdx = info && info.license && info.license.spdx_id;
   if (spdx && spdx !== 'NOASSERTION') next.license = spdx;
-  const diff = Object.keys(next).filter((k) => p[k] !== next[k]);
+  next.platforms = addPlatforms(p.platforms || [], platformsOf(rel.assets || [], false));
+  const diff = Object.keys(next).filter((k) => JSON.stringify(p[k]) !== JSON.stringify(next[k]));
   if (!diff.length) { console.log(`  ${p.id}: up to date (${p.version})`); continue; }
   console.log(`* ${p.id}: ${diff.map((k) => `${k} ${JSON.stringify(p[k])} -> ${JSON.stringify(next[k])}`).join(', ')}`);
   Object.assign(p, next);

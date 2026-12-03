@@ -1,9 +1,10 @@
 {
   "site": {
-    "about": "{software} applications for Windows, Linux and Android, and {games} games: Dofus Retro classics reimagined, a Paper Mario Tetris and a rhythm game that charts your own music. Every one of them is free, works without an account, sends no telemetry, and is published on GitHub with its releases.",
+    "about": "{software} applications for Windows, Linux and Android, and {games} games: Dofus Retro classics reimagined, a Paper Mario Tetris, a Zelda survivors-like and a rhythm game that charts your own music. Every one of them is free, works without an account, sends no telemetry, and is published on GitHub with its releases.",
     "legal": [
       "Retro Defenders, Retro Survivors and Retro Chess are non-commercial fan projects, not affiliated with or endorsed by Ankama. Dofus and Dofus Retro are trademarks of Ankama.",
-      "Paper Tetris is a non-commercial fan project, not affiliated with or endorsed by Nintendo or The Tetris Company. Paper Mario is a trademark of Nintendo; Tetris is a trademark of The Tetris Company."
+      "Paper Tetris is a non-commercial fan project, not affiliated with or endorsed by Nintendo or The Tetris Company. Paper Mario is a trademark of Nintendo; Tetris is a trademark of The Tetris Company.",
+      "A Survivor to the Past is a non-commercial fan project, not affiliated with or endorsed by Nintendo. The Legend of Zelda is a trademark of Nintendo; the guest characters belong to their respective owners."
     ]
   },
   "regions": [
@@ -175,7 +176,7 @@
       "repo": "BigFatDeuce/retro-defenders-game",
       "tagline": "A tower defense set in the world of Dofus Retro.",
       "description": "The twelve classes are your towers, the monsters come from their real regions, and every upgrade changes your character's outfit. An 18-map campaign across Amakna, Astrub, Sidimote and Pandala, map interactions, a bestiary, an Ultimate Mode, and full gamepad and touch support. Play in your browser or download it.",
-      "platforms": ["Browser", "Windows", "Android"],
+      "platforms": ["Browser", "Windows", "Linux", "Android"],
       "stack": "Godot 4",
       "license": "GPL-3.0",
       "facts": ["12 classes, 12 towers", "18 maps", "147 monsters", "5 languages"],
@@ -213,7 +214,7 @@
       "repo": "BigFatDeuce/retro-chess-game",
       "tagline": "Chess with living pieces, in the world of Dofus Retro.",
       "description": "Every piece is a creature that walks to its square, fights for every capture and falls on illustrated boards. Follow the Champions' Path against ten opponents from 450 to 1900 Elo, then play freely from 400 to 2800 Elo, or face a friend on the same screen. Stockfish runs inside the game on every platform, the browser included.",
-      "platforms": ["Browser", "Windows", "Android"],
+      "platforms": ["Browser", "Windows", "Linux", "macOS", "Android"],
       "stack": "Godot 4, Stockfish",
       "license": "GPL-3.0",
       "facts": ["10 champions, 450–1900 Elo", "10 illustrated boards", "Two players, one screen", "English & French"],
@@ -267,19 +268,22 @@
       "name": "A Survivor to the Past",
       "region": "games",
       "repo": "BigFatDeuce/A-Survivor-to-the-Past",
-      "tagline": "A Link to the Past",
-      "description": "A Survivor to the Past is an unofficial fan game made for fun. It mixes the formula of survivors-like games (your weapons attack on their own, the waves never stop, every level offers new powers) with the sprites, music and sounds of The Legend of Zelda: A Link to the Past (SNES, 1991).",
-      "platforms": ["Browser", "Windows"],
-      "stack": "Rust",
+      "tagline": "A survivors-like in the world of A Link to the Past.",
+      "description": "Guide Link through endless hordes of Hyrule's monsters: your weapons attack on their own, rupees level you up and every level offers a new power. Ten stages from Hyrule Field to the Pyramid of Power, each about ten minutes long, with a mid-boss, a final boss and the original SNES sprites, music and sounds. Spend your rupees between runs, unlock hundreds of characters and play online with up to four friends.",
+      "platforms": ["Browser", "Windows", "Linux", "macOS", "Android"],
+      "stack": "Rust, wgpu",
       "license": "GPL-3.0",
-      "facts": [],
+      "facts": ["10 stages up to Ganon", "358 playable characters", "Online co-op, 2 to 4 players", "World leaderboard"],
       "logo": "assets/projects/a-survivor-to-the-past/logo.webp",
       "shots": ["assets/projects/a-survivor-to-the-past/shot.webp"],
-      "links": { "play": "https://a-survivor-to-the-past.holy-c.men/" },
-      "version": "1.0.3",
+      "links": {
+        "play": "https://a-survivor-to-the-past.holy-c.men/play/",
+        "website": "https://a-survivor-to-the-past.holy-c.men/",
+        "discord": "https://discord.gg/N8f62M2eaK"
+      },
+      "version": "1.0.4",
       "prerelease": false,
-      "released": "2026-12-01",
-      "auto": true
+      "released": "2026-12-03"
     }
   ]
 }
