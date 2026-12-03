@@ -193,7 +193,7 @@
       "name": "Retro Survivors",
       "region": "games",
       "repo": "BigFatDeuce/retro-survivors-game",
-      "tagline": "Survive ten minutes in the World of Twelve.",
+      "tagline": "Survive ten minutes in the world of Dofus Retro.",
       "description": "A free Vampire Survivors-like built from the art, sounds and monsters of Dofus Retro. Pick a class, pick a zone, hold out for ten minutes against ever-growing waves, choose an upgrade at every level and come back with your kamas. 16 classes, 20 zones, 234 monsters, spell fusions, relics, a daily challenge and a thousand cosmetics.",
       "platforms": ["Browser", "Windows", "Linux", "Android"],
       "stack": "JavaScript, PixiJS",
