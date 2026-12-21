@@ -202,7 +202,7 @@
       "logo": "assets/projects/retro-survivors/logo.webp",
       "logoWide": true,
       "shots": ["assets/projects/retro-survivors/shot.webp"],
-      "links": { "play": "https://retro-survivors.pages.dev", "discord": "https://discord.gg/N8f62M2eaK" },
+      "links": { "play": "https://retro-survivors.pages.dev", "discord": "https://discord.gg/dt4aP5VK4D" },
       "version": "1.08",
       "prerelease": false,
       "released": "2026-11-23"
@@ -279,7 +279,7 @@
       "links": {
         "play": "https://a-survivor-to-the-past.holy-c.men/play/",
         "website": "https://a-survivor-to-the-past.holy-c.men/",
-        "discord": "https://discord.gg/N8f62M2eaK"
+        "discord": "https://discord.gg/dt4aP5VK4D"
       },
       "version": "1.4.1",
       "prerelease": false,
