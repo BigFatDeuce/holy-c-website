@@ -57,9 +57,9 @@
       "shots": ["assets/projects/chud-music-android/shot.webp", "assets/projects/chud-music-android/shot2.webp"],
       "portrait": true,
       "links": {},
-      "version": "0.4.2",
+      "version": "0.5.0",
       "prerelease": false,
-      "released": "2026-11-27"
+      "released": "2026-12-25"
     },
     {
       "id": "chud-iptv",
