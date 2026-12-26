@@ -38,9 +38,9 @@
       "logo": "assets/projects/chud-music/logo.svg",
       "shots": ["assets/projects/chud-music/shot.webp"],
       "links": {},
-      "version": "1.4.3",
+      "version": "1.5.0",
       "prerelease": false,
-      "released": "2026-12-08"
+      "released": "2026-12-25"
     },
     {
       "id": "chud-music-android",
